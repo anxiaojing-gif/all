@@ -1,0 +1,9 @@
+test_custom_driver_uses_configured_fields_order_and_units (test_ros_adapter.RosAdapterTest) ... ok
+test_rejects_fault_length_mismatch (test_ros_adapter.RosAdapterTest) ... ok
+test_reorders_joint_positions_and_keeps_publisher_timestamp (test_ros_adapter.RosAdapterTest) ... ok
+test_site_tool_topics_feed_monitor_and_report_timeout_and_recovery (test_ros_adapter.RosAdapterTest) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK

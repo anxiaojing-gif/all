@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-10T16:31:12.102+08:00", "arm": "left", "code": "SELF-CHECK", "action": "unverified", "detail": "已收到 ROS 数据，设备采样新鲜度尚未验证", "raw_codes": [], "device_id": "left_arm", "source": "ros2_offline"}
+{"timestamp": "2026-12-10T16:31:12.102+08:00", "arm": "right", "code": "SELF-CHECK", "action": "unverified", "detail": "已收到 ROS 数据，设备采样新鲜度尚未验证", "raw_codes": [], "device_id": "right_arm", "source": "ros2_offline"}

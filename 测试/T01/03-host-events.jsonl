@@ -1,0 +1,18 @@
+{"timestamp": "2026-12-10T16:11:21.803+08:00", "arm": "left", "code": "SELF-CHECK", "action": "unverified", "detail": "已收到 ROS 数据，设备采样新鲜度尚未验证", "raw_codes": [], "device_id": "left_arm", "source": "ros2"}
+{"timestamp": "2026-12-10T16:11:21.803+08:00", "arm": "right", "code": "SELF-CHECK", "action": "unverified", "detail": "已收到 ROS 数据，设备采样新鲜度尚未验证", "raw_codes": [], "device_id": "right_arm", "source": "ros2"}
+{"timestamp": "2026-12-10T16:11:21.803+08:00", "arm": "right", "code": "SELF-CHECK", "action": "unverified", "detail": "末端静态自检", "raw_codes": [], "device_id": "right_hand", "source": "ros2_topics"}
+{"timestamp": "2026-12-10T16:11:22.025+08:00", "arm": "left", "code": "SELF-CHECK", "action": "unverified", "detail": "末端静态自检", "raw_codes": [], "device_id": "left_gripper", "source": "ros2_topics"}
+{"timestamp": "2026-12-10T16:15:54.809+08:00", "arm": "left", "code": "ARM-001", "action": "raised", "detail": "关节反馈接收超时", "raw_codes": [], "device_id": "left_arm", "source": "ros2"}
+{"timestamp": "2026-12-10T16:15:54.809+08:00", "arm": "left", "code": "FT-001", "action": "raised", "detail": "六维力反馈接收超时", "raw_codes": [], "device_id": "left_arm", "source": "ros2"}
+{"timestamp": "2026-12-10T16:15:54.809+08:00", "arm": "left", "code": "ARM-006", "action": "raised", "detail": "厂家故障状态接收超时", "raw_codes": [], "device_id": "left_arm", "source": "ros2"}
+{"timestamp": "2026-12-10T16:15:54.809+08:00", "arm": "left", "code": "SELF-CHECK", "action": "fail", "detail": "静态自检有失败项，见当前故障", "raw_codes": [], "device_id": "left_arm", "source": "ros2"}
+{"timestamp": "2026-12-10T16:15:54.809+08:00", "arm": "right", "code": "ARM-001", "action": "raised", "detail": "关节反馈接收超时", "raw_codes": [], "device_id": "right_arm", "source": "ros2"}
+{"timestamp": "2026-12-10T16:15:54.809+08:00", "arm": "right", "code": "FT-001", "action": "raised", "detail": "六维力反馈接收超时", "raw_codes": [], "device_id": "right_arm", "source": "ros2"}
+{"timestamp": "2026-12-10T16:15:54.809+08:00", "arm": "right", "code": "ARM-006", "action": "raised", "detail": "厂家故障状态接收超时", "raw_codes": [], "device_id": "right_arm", "source": "ros2"}
+{"timestamp": "2026-12-10T16:15:54.809+08:00", "arm": "right", "code": "SELF-CHECK", "action": "fail", "detail": "静态自检有失败项，见当前故障", "raw_codes": [], "device_id": "right_arm", "source": "ros2"}
+{"timestamp": "2026-12-10T16:15:55.436+08:00", "arm": "left", "code": "TOOL-003", "action": "raised", "detail": "部分反馈过期", "raw_codes": [], "device_id": "left_gripper", "source": "ros2_topics"}
+{"timestamp": "2026-12-10T16:15:55.436+08:00", "arm": "left", "code": "SELF-CHECK", "action": "fail", "detail": "末端静态自检", "raw_codes": [], "device_id": "left_gripper", "source": "ros2_topics"}
+{"timestamp": "2026-12-10T16:15:55.469+08:00", "arm": "left", "code": "TOOL-001", "action": "raised", "detail": "通信或设备反馈超时", "raw_codes": [], "device_id": "left_gripper", "source": "ros2_topics"}
+{"timestamp": "2026-12-10T16:15:55.469+08:00", "arm": "left", "code": "TOOL-003", "action": "cleared", "detail": "部分反馈过期", "raw_codes": [], "device_id": "left_gripper", "source": "ros2_topics"}
+{"timestamp": "2026-12-10T16:15:55.535+08:00", "arm": "right", "code": "TOOL-001", "action": "raised", "detail": "通信或设备反馈超时", "raw_codes": [], "device_id": "right_hand", "source": "ros2_topics"}
+{"timestamp": "2026-12-10T16:15:55.535+08:00", "arm": "right", "code": "SELF-CHECK", "action": "fail", "detail": "末端静态自检", "raw_codes": [], "device_id": "right_hand", "source": "ros2_topics"}

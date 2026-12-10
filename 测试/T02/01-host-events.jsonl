@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-10T16:18:40.600+08:00", "arm": "left", "code": "SELF-CHECK", "action": "unverified", "detail": "已收到 ROS 数据，设备采样新鲜度尚未验证", "raw_codes": [], "device_id": "left_arm", "source": "ros2"}
+{"timestamp": "2026-12-10T16:18:40.600+08:00", "arm": "right", "code": "SELF-CHECK", "action": "unverified", "detail": "已收到 ROS 数据，设备采样新鲜度尚未验证", "raw_codes": [], "device_id": "right_arm", "source": "ros2"}
+{"timestamp": "2026-12-10T16:18:40.600+08:00", "arm": "right", "code": "SELF-CHECK", "action": "unverified", "detail": "末端静态自检", "raw_codes": [], "device_id": "right_hand", "source": "ros2_topics"}
+{"timestamp": "2026-12-10T16:18:40.880+08:00", "arm": "left", "code": "SELF-CHECK", "action": "unverified", "detail": "末端静态自检", "raw_codes": [], "device_id": "left_gripper", "source": "ros2_topics"}

@@ -1,0 +1,16 @@
+{"timestamp": "2026-12-10T16:42:36.053+08:00", "arm": "left", "code": "SELF-CHECK", "action": "pass", "detail": "模拟静态自检通过", "raw_codes": [], "device_id": "left_arm", "source": "simulator"}
+{"timestamp": "2026-12-10T16:42:36.053+08:00", "arm": "right", "code": "SELF-CHECK", "action": "pass", "detail": "模拟静态自检通过", "raw_codes": [], "device_id": "right_arm", "source": "simulator"}
+{"timestamp": "2026-12-10T16:42:36.053+08:00", "arm": "left", "code": "SELF-CHECK", "action": "pass", "detail": "末端静态自检", "raw_codes": [], "device_id": "left_gripper", "source": "simulator"}
+{"timestamp": "2026-12-10T16:42:36.053+08:00", "arm": "right", "code": "SELF-CHECK", "action": "pass", "detail": "末端静态自检", "raw_codes": [], "device_id": "right_hand", "source": "simulator"}
+{"timestamp": "2026-12-10T16:43:30.990+08:00", "arm": "left", "code": "ARM-001", "action": "raised", "detail": "关节反馈接收超时", "raw_codes": [], "device_id": "left_arm", "source": "simulator"}
+{"timestamp": "2026-12-10T16:43:30.990+08:00", "arm": "left", "code": "FT-001", "action": "raised", "detail": "六维力反馈接收超时", "raw_codes": [], "device_id": "left_arm", "source": "simulator"}
+{"timestamp": "2026-12-10T16:43:30.990+08:00", "arm": "left", "code": "ARM-006", "action": "raised", "detail": "厂家故障状态接收超时", "raw_codes": [], "device_id": "left_arm", "source": "simulator"}
+{"timestamp": "2026-12-10T16:43:30.990+08:00", "arm": "left", "code": "SELF-CHECK", "action": "fail", "detail": "静态自检有失败项，见当前故障", "raw_codes": [], "device_id": "left_arm", "source": "simulator"}
+{"timestamp": "2026-12-10T16:45:21.601+08:00", "arm": "left", "code": "ARM-001", "action": "cleared", "detail": "关节反馈接收超时", "raw_codes": [], "device_id": "left_arm", "source": "simulator"}
+{"timestamp": "2026-12-10T16:45:21.606+08:00", "arm": "left", "code": "FT-001", "action": "cleared", "detail": "六维力反馈接收超时", "raw_codes": [], "device_id": "left_arm", "source": "simulator"}
+{"timestamp": "2026-12-10T16:45:21.606+08:00", "arm": "left", "code": "ARM-006", "action": "cleared", "detail": "厂家故障状态接收超时", "raw_codes": [], "device_id": "left_arm", "source": "simulator"}
+{"timestamp": "2026-12-10T16:45:21.606+08:00", "arm": "left", "code": "SELF-CHECK", "action": "pass", "detail": "模拟静态自检通过", "raw_codes": [], "device_id": "left_arm", "source": "simulator"}
+{"timestamp": "2026-12-10T16:46:38.609+08:00", "arm": "left", "code": "ARM-004", "action": "raised", "detail": "厂家关节故障 J2: 0xF001", "raw_codes": [61441], "device_id": "left_arm", "source": "simulator"}
+{"timestamp": "2026-12-10T16:46:38.617+08:00", "arm": "left", "code": "SELF-CHECK", "action": "fail", "detail": "静态自检有失败项，见当前故障", "raw_codes": [], "device_id": "left_arm", "source": "simulator"}
+{"timestamp": "2026-12-10T16:47:30.030+08:00", "arm": "left", "code": "ARM-004", "action": "cleared", "detail": "厂家关节故障 J2: 0xF001", "raw_codes": [61441], "device_id": "left_arm", "source": "simulator"}
+{"timestamp": "2026-12-10T16:47:30.031+08:00", "arm": "left", "code": "SELF-CHECK", "action": "pass", "detail": "模拟静态自检通过", "raw_codes": [], "device_id": "left_arm", "source": "simulator"}

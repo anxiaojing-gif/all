@@ -1,0 +1,3 @@
+Type: rm_ros_interfaces/msg/Handstatus
+Publisher count: 1
+Subscription count: 1

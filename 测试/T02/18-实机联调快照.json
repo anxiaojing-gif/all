@@ -1,0 +1,473 @@
+{
+  "format_version": 1,
+  "captured_at": "2026-12-10T16:24:58+08:00",
+  "snapshot": {
+    "mode": "ros2",
+    "ros2_offline": false,
+    "arms": {
+      "left": {
+        "status": "receiving",
+        "self_check": "unverified",
+        "streams": {
+          "joints": {
+            "values": [
+              -1.249140793609619,
+              0.31649063482284545,
+              -1.6168471691131592,
+              -1.9885671031951904,
+              -0.9036482473373413,
+              -0.45673629627227785,
+              -0.6684571361541748
+            ],
+            "status": "valid",
+            "age_ms": 2.526718,
+            "received_ns": 11946970090882,
+            "source_stamp_ns": 1796891098312228983,
+            "frame": null
+          },
+          "wrench": {
+            "values": [
+              -3.3980000019073486,
+              0.052000001072883606,
+              13.413000106811523,
+              0.2160000056028366,
+              -0.3109999895095825,
+              -0.1289999932050705
+            ],
+            "status": "valid",
+            "age_ms": 1.711527,
+            "received_ns": 11946970906073,
+            "source_stamp_ns": null,
+            "frame": "left_force_sensor"
+          },
+          "joint_errors": {
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "status": "valid",
+            "age_ms": 2.375791,
+            "received_ns": 11946970241809,
+            "source_stamp_ns": null,
+            "frame": null
+          },
+          "arm_errors": {
+            "values": [
+              0
+            ],
+            "status": "valid",
+            "age_ms": 2.279053,
+            "received_ns": 11946970338547,
+            "source_stamp_ns": null,
+            "frame": null
+          },
+          "electrical_voltage": {
+            "values": [
+              23.0,
+              23.0,
+              23.0,
+              23.0,
+              23.0,
+              23.0,
+              23.0
+            ],
+            "status": "valid",
+            "age_ms": 1.60238,
+            "received_ns": 11946971015220,
+            "source_stamp_ns": null,
+            "frame": null
+          },
+          "electrical_current": {
+            "values": [
+              -278.0,
+              -1633.0,
+              917.0,
+              1740.0,
+              226.0,
+              226.0,
+              -281.0
+            ],
+            "status": "valid",
+            "age_ms": 2.201852,
+            "received_ns": 11946970415748,
+            "source_stamp_ns": null,
+            "frame": null
+          },
+          "electrical_temperature": {
+            "values": [
+              31.0,
+              33.0,
+              33.0,
+              36.0,
+              36.0,
+              37.0,
+              36.0
+            ],
+            "status": "valid",
+            "age_ms": 2.055697,
+            "received_ns": 11946970561903,
+            "source_stamp_ns": null,
+            "frame": null
+          }
+        },
+        "self_check_items": {
+          "joints": "unverified",
+          "wrench": "unverified",
+          "joint_errors": "unverified",
+          "arm_errors": "unverified"
+        },
+        "faults": [],
+        "power_status": "unknown"
+      },
+      "right": {
+        "status": "receiving",
+        "self_check": "unverified",
+        "streams": {
+          "joints": {
+            "values": [
+              -1.3969597553253175,
+              0.06397169806957245,
+              -0.6613724670410156,
+              -1.4997576850891114,
+              -0.41621738748550413,
+              0.5713827909469604,
+              -0.2788160945415497
+            ],
+            "status": "valid",
+            "age_ms": 1.256974,
+            "received_ns": 11946971360626,
+            "source_stamp_ns": 1796891098313444255,
+            "frame": null
+          },
+          "wrench": {
+            "values": [
+              10.357999801635742,
+              -12.776000022888184,
+              9.093000411987305,
+              0.2750000059604645,
+              0.6769999861717224,
+              -3.3980000019073486
+            ],
+            "status": "valid",
+            "age_ms": 1.149185,
+            "received_ns": 11946971468415,
+            "source_stamp_ns": null,
+            "frame": "right_force_sensor"
+          },
+          "joint_errors": {
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "status": "valid",
+            "age_ms": 1.061764,
+            "received_ns": 11946971555836,
+            "source_stamp_ns": null,
+            "frame": null
+          },
+          "arm_errors": {
+            "values": [
+              0
+            ],
+            "status": "valid",
+            "age_ms": 0.959749,
+            "received_ns": 11946971657851,
+            "source_stamp_ns": null,
+            "frame": null
+          },
+          "electrical_voltage": {
+            "values": [
+              23.0,
+              23.0,
+              23.0,
+              23.0,
+              23.0,
+              23.0,
+              23.0
+            ],
+            "status": "valid",
+            "age_ms": 0.877119,
+            "received_ns": 11946971740481,
+            "source_stamp_ns": null,
+            "frame": null
+          },
+          "electrical_current": {
+            "values": [
+              1097.0,
+              549.0,
+              635.0,
+              3636.0,
+              -495.0,
+              382.0,
+              -746.0
+            ],
+            "status": "valid",
+            "age_ms": 0.782755,
+            "received_ns": 11946971834845,
+            "source_stamp_ns": null,
+            "frame": null
+          },
+          "electrical_temperature": {
+            "values": [
+              33.0,
+              32.0,
+              34.0,
+              39.0,
+              37.0,
+              37.0,
+              36.0
+            ],
+            "status": "valid",
+            "age_ms": 0.697365,
+            "received_ns": 11946971920235,
+            "source_stamp_ns": null,
+            "frame": null
+          }
+        },
+        "self_check_items": {
+          "joints": "unverified",
+          "wrench": "unverified",
+          "joint_errors": "unverified",
+          "arm_errors": "unverified"
+        },
+        "faults": [],
+        "power_status": "unknown"
+      }
+    },
+    "tools": {
+      "left_gripper": {
+        "arm": "left",
+        "source": "ros2_topics",
+        "status": "receiving",
+        "self_check": "unverified",
+        "power_status": "unknown",
+        "error": null,
+        "action": null,
+        "groups": {
+          "position": {
+            "status": "valid",
+            "sample": {
+              "device_id": "left_gripper",
+              "data": {
+                "position_raw": 1000
+              },
+              "received_ns": 11946779827791
+            },
+            "age_ms": 192.789809
+          },
+          "health": {
+            "status": "valid",
+            "sample": {
+              "device_id": "left_gripper",
+              "data": {
+                "raw_codes": [],
+                "temperature_c": null,
+                "current_raw": null,
+                "axis_states": [
+                  1
+                ]
+              },
+              "received_ns": 11946840854054
+            },
+            "age_ms": 131.763546
+          }
+        },
+        "faults": []
+      },
+      "right_hand": {
+        "arm": "right",
+        "source": "ros2_topics",
+        "status": "receiving",
+        "self_check": "unverified",
+        "power_status": "unknown",
+        "error": null,
+        "action": null,
+        "groups": {
+          "position": {
+            "status": "valid",
+            "sample": {
+              "device_id": "right_hand",
+              "data": {
+                "angles_raw": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "positions_raw": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "received_ns": 11946972127060
+            },
+            "age_ms": 0.49054
+          },
+          "health": {
+            "status": "valid",
+            "sample": {
+              "device_id": "right_hand",
+              "data": {
+                "raw_codes": [],
+                "temperature_c": null,
+                "current_raw": null,
+                "axis_states": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "device_fault_code": 0
+              },
+              "received_ns": 11946972127060
+            },
+            "age_ms": 0.49054
+          },
+          "force": {
+            "status": "valid",
+            "sample": {
+              "device_id": "right_hand",
+              "data": {
+                "values_mn": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "received_ns": 11946972127060
+            },
+            "age_ms": 0.49054
+          }
+        },
+        "faults": []
+      }
+    },
+    "events": [
+      {
+        "timestamp": "2026-12-10T16:18:40.600+08:00",
+        "arm": "left",
+        "code": "SELF-CHECK",
+        "action": "unverified",
+        "detail": "已收到 ROS 数据，设备采样新鲜度尚未验证",
+        "raw_codes": [],
+        "device_id": "left_arm",
+        "source": "ros2"
+      },
+      {
+        "timestamp": "2026-12-10T16:18:40.600+08:00",
+        "arm": "right",
+        "code": "SELF-CHECK",
+        "action": "unverified",
+        "detail": "已收到 ROS 数据，设备采样新鲜度尚未验证",
+        "raw_codes": [],
+        "device_id": "right_arm",
+        "source": "ros2"
+      },
+      {
+        "timestamp": "2026-12-10T16:18:40.600+08:00",
+        "arm": "right",
+        "code": "SELF-CHECK",
+        "action": "unverified",
+        "detail": "末端静态自检",
+        "raw_codes": [],
+        "device_id": "right_hand",
+        "source": "ros2_topics"
+      },
+      {
+        "timestamp": "2026-12-10T16:18:40.880+08:00",
+        "arm": "left",
+        "code": "SELF-CHECK",
+        "action": "unverified",
+        "detail": "末端静态自检",
+        "raw_codes": [],
+        "device_id": "left_gripper",
+        "source": "ros2_topics"
+      }
+    ],
+    "recording_error": null
+  },
+  "receive_rates_hz": {
+    "left": {
+      "joints": 199.9973386820301,
+      "wrench": 199.92761227456307,
+      "joint_errors": 200.00271442280487,
+      "arm_errors": 200.00078807328072,
+      "electrical_voltage": 199.9392886103988,
+      "electrical_current": 200.00623989392344,
+      "electrical_temperature": 199.99811300026016
+    },
+    "right": {
+      "joints": 199.9788407350499,
+      "wrench": 200.02389458373796,
+      "joint_errors": 199.9705507028589,
+      "arm_errors": 199.9679843739424,
+      "electrical_voltage": 200.0054278164749,
+      "electrical_current": 199.95652393910976,
+      "electrical_temperature": 199.99535519559285
+    },
+    "right_hand": {
+      "position": 199.98916349444926,
+      "force": 199.98916349444926,
+      "health": 199.98916349444926
+    },
+    "left_gripper": {
+      "health": 5.004135061365107,
+      "position": 4.992008490514537
+    }
+  },
+  "display_latency": {
+    "scope": "上位机收到有效数据至界面绘制",
+    "unit": "ms",
+    "statistics": {
+      "left": {
+        "count": 2156,
+        "max_ms": 116.401507,
+        "p95_ms": 54.411151,
+        "p99_ms": 69.378846,
+        "at_least_100_ms": 2
+      },
+      "right": {
+        "count": 3000,
+        "max_ms": 153.01961,
+        "p95_ms": 66.3367,
+        "p99_ms": 78.648901,
+        "at_least_100_ms": 19
+      },
+      "left_gripper": {
+        "count": 182,
+        "max_ms": 103.906973,
+        "p95_ms": 33.166311,
+        "p99_ms": 34.851897,
+        "at_least_100_ms": 1
+      },
+      "right_hand": {
+        "count": 1095,
+        "max_ms": 20.861017,
+        "p95_ms": 6.829272,
+        "p99_ms": 7.692057,
+        "at_least_100_ms": 0
+      }
+    }
+  }
+}

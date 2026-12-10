@@ -1,0 +1,6 @@
+test_gripper_reads_raw_position_and_health_with_optional_calibration (test_tools.ToolProtocolTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

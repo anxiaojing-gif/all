@@ -1,0 +1,5 @@
+﻿timestamp,arm,code,action,detail,raw_codes,device_id,source
+2026-12-10T16:11:21.803+08:00,left,SELF-CHECK,unverified,已收到 ROS 数据，设备采样新鲜度尚未验证,,left_arm,ros2
+2026-12-10T16:11:21.803+08:00,right,SELF-CHECK,unverified,已收到 ROS 数据，设备采样新鲜度尚未验证,,right_arm,ros2
+2026-12-10T16:11:21.803+08:00,right,SELF-CHECK,unverified,末端静态自检,,right_hand,ros2_topics
+2026-12-10T16:11:22.025+08:00,left,SELF-CHECK,unverified,末端静态自检,,left_gripper,ros2_topics

@@ -1,0 +1,222 @@
+{
+  "sample_hz": 50,
+  "display_hz": 30,
+  "timeout_ms": 500,
+  "limit_margin_rad": 0.12,
+  "arms": {
+    "left": {
+      "namespace": "/left_arm",
+      "joint_names": [
+        "left_joint1",
+        "left_joint2",
+        "left_joint3",
+        "left_joint4",
+        "left_joint5",
+        "left_joint6",
+        "left_joint7"
+      ],
+      "force_enabled": true,
+      "force_frame": "sim_left_force_sensor",
+      "limits_rad": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "topics": {
+        "joints": {
+          "topic": "joint_states",
+          "type": "sensor_msgs/msg/JointState",
+          "fields": {
+            "values": "position",
+            "names": "name",
+            "stamp": "header.stamp"
+          }
+        },
+        "wrench": {
+          "topic": "rm_driver/udp_six_force",
+          "type": "rm_ros_interfaces/msg/Sixforce",
+          "fields": {
+            "values": [
+              "force_fx",
+              "force_fy",
+              "force_fz",
+              "force_mx",
+              "force_my",
+              "force_mz"
+            ]
+          }
+        },
+        "joint_errors": {
+          "topic": "rm_driver/udp_joint_error_code",
+          "type": "rm_ros_interfaces/msg/Jointerrorcode",
+          "fields": {
+            "values": "joint_error",
+            "count": "dof"
+          }
+        },
+        "arm_errors": {
+          "topic": "rm_driver/udp_rm_err",
+          "type": "rm_ros_interfaces/msg/Rmerr",
+          "fields": {
+            "values": "err",
+            "count": "err_len"
+          }
+        },
+        "electrical_voltage": {
+          "topic": "rm_driver/udp_joint_voltage",
+          "type": "rm_ros_interfaces/msg/Jointvoltage",
+          "fields": {
+            "values": "joint_voltage"
+          }
+        },
+        "electrical_current": {
+          "topic": "rm_driver/udp_joint_current",
+          "type": "rm_ros_interfaces/msg/Jointcurrent",
+          "fields": {
+            "values": "joint_current"
+          }
+        },
+        "electrical_temperature": {
+          "topic": "rm_driver/udp_joint_temperature",
+          "type": "rm_ros_interfaces/msg/Jointtemperature",
+          "fields": {
+            "values": "joint_temperature"
+          }
+        }
+      }
+    },
+    "right": {
+      "namespace": "/right_arm",
+      "joint_names": [
+        "right_joint1",
+        "right_joint2",
+        "right_joint3",
+        "right_joint4",
+        "right_joint5",
+        "right_joint6",
+        "right_joint7"
+      ],
+      "force_enabled": true,
+      "force_frame": "sim_right_force_sensor",
+      "topics": {
+        "joints": {
+          "topic": "joint_states",
+          "type": "sensor_msgs/msg/JointState",
+          "fields": {
+            "values": "position",
+            "names": "name",
+            "stamp": "header.stamp"
+          }
+        },
+        "wrench": {
+          "topic": "rm_driver/udp_six_force",
+          "type": "rm_ros_interfaces/msg/Sixforce",
+          "fields": {
+            "values": [
+              "force_fx",
+              "force_fy",
+              "force_fz",
+              "force_mx",
+              "force_my",
+              "force_mz"
+            ]
+          }
+        },
+        "joint_errors": {
+          "topic": "rm_driver/udp_joint_error_code",
+          "type": "rm_ros_interfaces/msg/Jointerrorcode",
+          "fields": {
+            "values": "joint_error",
+            "count": "dof"
+          }
+        },
+        "arm_errors": {
+          "topic": "rm_driver/udp_rm_err",
+          "type": "rm_ros_interfaces/msg/Rmerr",
+          "fields": {
+            "values": "err",
+            "count": "err_len"
+          }
+        },
+        "electrical_voltage": {
+          "topic": "rm_driver/udp_joint_voltage",
+          "type": "rm_ros_interfaces/msg/Jointvoltage",
+          "fields": {
+            "values": "joint_voltage"
+          }
+        },
+        "electrical_current": {
+          "topic": "rm_driver/udp_joint_current",
+          "type": "rm_ros_interfaces/msg/Jointcurrent",
+          "fields": {
+            "values": "joint_current"
+          }
+        },
+        "electrical_temperature": {
+          "topic": "rm_driver/udp_joint_temperature",
+          "type": "rm_ros_interfaces/msg/Jointtemperature",
+          "fields": {
+            "values": "joint_temperature"
+          }
+        }
+      }
+    }
+  },
+  "ros2_offline": true,
+  "tools": {
+    "left_gripper": {
+      "enabled": false,
+      "poll_ms": 100,
+      "timeout_ms": 1800,
+      "io_timeout_ms": 600,
+      "rs485_port": "tool",
+      "address": null,
+      "baudrate": null,
+      "backend": "rx75_modbus_rtu",
+      "endpoint": "",
+      "can_id": 321,
+      "initialize_can": false,
+      "interface": "can0",
+      "bitrate": 1000000,
+      "calibration": null,
+      "registers": {}
+    },
+    "right_hand": {
+      "enabled": false,
+      "poll_ms": 100,
+      "timeout_ms": 1800,
+      "io_timeout_ms": 600,
+      "rs485_port": "tool",
+      "address": 1,
+      "baudrate": 115200,
+      "backend": "rx75_modbus_rtu",
+      "port": "",
+      "force_enabled": false
+    }
+  }
+}

@@ -1,0 +1,17 @@
+﻿timestamp,arm,code,action,detail,raw_codes,device_id,source
+2026-12-10T16:42:36.053+08:00,left,SELF-CHECK,pass,模拟静态自检通过,,left_arm,simulator
+2026-12-10T16:42:36.053+08:00,right,SELF-CHECK,pass,模拟静态自检通过,,right_arm,simulator
+2026-12-10T16:42:36.053+08:00,left,SELF-CHECK,pass,末端静态自检,,left_gripper,simulator
+2026-12-10T16:42:36.053+08:00,right,SELF-CHECK,pass,末端静态自检,,right_hand,simulator
+2026-12-10T16:43:30.990+08:00,left,ARM-001,raised,关节反馈接收超时,,left_arm,simulator
+2026-12-10T16:43:30.990+08:00,left,FT-001,raised,六维力反馈接收超时,,left_arm,simulator
+2026-12-10T16:43:30.990+08:00,left,ARM-006,raised,厂家故障状态接收超时,,left_arm,simulator
+2026-12-10T16:43:30.990+08:00,left,SELF-CHECK,fail,静态自检有失败项，见当前故障,,left_arm,simulator
+2026-12-10T16:45:21.601+08:00,left,ARM-001,cleared,关节反馈接收超时,,left_arm,simulator
+2026-12-10T16:45:21.606+08:00,left,FT-001,cleared,六维力反馈接收超时,,left_arm,simulator
+2026-12-10T16:45:21.606+08:00,left,ARM-006,cleared,厂家故障状态接收超时,,left_arm,simulator
+2026-12-10T16:45:21.606+08:00,left,SELF-CHECK,pass,模拟静态自检通过,,left_arm,simulator
+2026-12-10T16:46:38.609+08:00,left,ARM-004,raised,厂家关节故障 J2: 0xF001,0xF001,left_arm,simulator
+2026-12-10T16:46:38.617+08:00,left,SELF-CHECK,fail,静态自检有失败项，见当前故障,,left_arm,simulator
+2026-12-10T16:47:30.030+08:00,left,ARM-004,cleared,厂家关节故障 J2: 0xF001,0xF001,left_arm,simulator
+2026-12-10T16:47:30.031+08:00,left,SELF-CHECK,pass,模拟静态自检通过,,left_arm,simulator
