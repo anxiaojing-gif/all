@@ -12,6 +12,12 @@
 
 将启动脚本注册到 `PATH` 后，可从任意终端运行。默认信号由内置模拟器生成。传入 `--mode ros2` 时，脚本加载相邻 `qudong` 的 ROS 环境，默认使用 `config/rx75_ros.json`。独立部署时可用 `RX75_ROS_ENV` 指定 `qudong/ros-env.bash` 的路径。`--config` 可指定其他订阅配置。
 
+| 运行方式 | 配置示例 | 数据链路 |
+| --- | --- | --- |
+| 内置模拟 | [simulator.json](config/simulator.json) | 内置模拟样本 → 界面或终端 |
+| ROS 2 离线联调 | [rx75_offline.json](config/rx75_offline.json) | 模拟发布器 `/left_arm`、`/right_arm` → 上位机 → `/rx75_host/left`、`/rx75_host/right` |
+| ROS 2 实机只读 | [rx75_ros.json](config/rx75_ros.json) | 现场驱动 `/left`、`/right` → 上位机 → `/rx75_host/left`、`/rx75_host/right` |
+
 在 Ubuntu 22.04、系统 Python 3.10 下，从项目根目录进入 `host_computer`。终端模式仅需 Python 标准库。
 
 ```bash
@@ -112,7 +118,7 @@ ros2 topic echo /left_arm/joint_states --no-daemon --once
 
 驱动包、厂家 SDK 和消息定义由 [qudong](../qudong/README.md) 提供。双臂的控制器 IP、UDP 接收地址和端口由 `qudong/src/rm_driver/config/` 中的左右臂 YAML 管理。使用修改后的现场参数前，先安装更新后的驱动配置。
 
-在 Ubuntu 终端 A 启动双臂及末端驱动，保持终端运行。
+在 Ubuntu 终端 A 启动双臂及末端驱动。以下命令在前台运行，按 `Ctrl+C` 停止。需要在同一个 Bash 终端查询话题时，可改用 `source run-arms.sh`，随后用 `fg` 和 `Ctrl+C` 停止后台驱动。
 
 ```bash
 cd ~/projects/rx75-manager/qudong
@@ -126,47 +132,79 @@ cd ~/projects/rx75-manager/host_computer
 ./launch-rx75 --mode ros2
 ```
 
-`config/rx75_ros.json` 订阅 `/left` 和 `/right`，两侧关节名均为 `joint1` 到 `joint7`。换臂时可以直接修改此文件，也可以复制一份，用 `./launch-rx75 --mode ros2 --config config/新机械臂.json` 切换。RX75 的默认话题名、消息类型和字段位于 [rx75_topic_mapping.json](rx75_host/rx75_topic_mapping.json)，自定义配置可按侧覆盖。
-
 ### 输入映射配置
+
+换机械臂时，编辑或复制 [rx75_ros.json](config/rx75_ros.json)，在 `arms.left` 和 `arms.right` 下分别填写驱动命名空间、话题名、消息类型、字段路径、关节顺序和换算系数。两侧可配置不同轴数，输出话题名固定。随工程提供的 RX75 配置使用 `/left` 和 `/right`，两侧的关节名均为 `joint1` 到 `joint7`。话题名、消息类型与字段的默认定义集中在 [rx75_topic_mapping.json](rx75_host/rx75_topic_mapping.json)。未覆盖的数据流使用这个文件里的定义。
+
+从项目根目录执行以下命令，创建现场配置副本。
+
+```bash
+cd host_computer
+cp -n config/rx75_ros.json config/robot_site.json
+```
+
+先从驱动采样，确认输入话题的类型、字段和实际单位。下列命令使用 RX75 左臂关节话题作示范。换臂时将命令里的话题和消息类型替换为实际值。[驱动启动与环境](../qudong/README.md#与-rx75-上位机联调)
+
+```bash
+source ../qudong/ros-env.bash
+ros2 topic info /left/joint_states --no-daemon --verbose
+ros2 interface show sensor_msgs/msg/JointState
+timeout 8s ros2 topic echo /left/joint_states --no-daemon --once --qos-reliability best_effort
+```
 
 | 配置项 | 填法 |
 | --- | --- |
 | `arms.<left 或 right>.namespace` | 驱动命名空间。相对话题名会拼接此命名空间，`/` 开头的话题名直接使用。 |
-| `arms.<侧>.joint_names` | 按上位机所需顺序填写输入关节名。列表长度决定此侧的轴数，输出的 `JointState.name` 采用该列表。 |
-| `arms.<侧>.topics.<数据流>` | 仅改话题名可填字符串。对象可指定 `topic`、`type`（`包名/msg/消息名`）和 `fields`。换消息类型时须提供完整的 `fields`，并加载定义该消息的 ROS 工作区。 |
-| `fields.values` | 数组字段路径，或按输出顺序列出的单值字段路径。可用 `wrench.force.x` 这样的嵌套路径。`fields.names` 可为关节角度提供关节名数组，`fields.count` 可校验数组长度，`fields.stamp` 可读取 `builtin_interfaces/msg/Time` 时间戳。 |
-| `order`、`scale` | 无关节名的逐轴输入可用 `order` 重排，索引从 0 开始。物理量可用 `scale` 做单位乘法换算，例如角度转弧度。 |
-| 可选反馈 | 可将缺少的电气量或故障反馈设为 `null`。有六维力反馈时将 `force_enabled` 设为 `true`，并填写测量参考系 `force_frame`。需要限位判断时按关节顺序填写 `limits_rad`。 |
-| `tools.<设备>.topics.<数据流>` | `left_gripper` 提供 `position` 和 `health`，`right_hand` 提供 `status`。可按同样的格式覆盖话题名、消息类型及字段路径，字段含义见默认映射。 |
+| `arms.<侧>.joint_names` | 按上位机所需顺序填写关节名。列表长度决定此侧的轴数，输出的 `JointState.name` 采用该列表。配置 `fields.names` 时，输入消息的关节名集合须与这个列表匹配。 |
+| `arms.<侧>.topics.<数据流>` | 仅改话题名可填字符串，例如 `"joints": "/robot/joint_states"`。对象可指定 `topic`、`type`（`包名/msg/消息名`）和 `fields`。当 `fields` 出现在配置中时，它会替换该数据流的整组默认字段。更换消息类型时须提供 `fields`，并在启动上位机的终端加载定义该消息的 ROS 工作区。 |
+| `fields.values` | 数组字段路径，或按顺序列出的单值字段路径，例如 `wrench.force.x`。`fields.names` 可读取关节名数组并按 `joint_names` 重排。`fields.count` 可校验数组长度，`fields.stamp` 可读取 `builtin_interfaces/msg/Time` 时间戳。 |
+| `order`、`scale` | 无关节名的逐轴输入可用 `order` 重排，索引从 0 开始。`[1, 0]` 表示先取输入第 2 项，再取第 1 项。`order` 与 `fields.names` 二选一。`scale` 对该数据流的每个物理量乘以同一个系数，默认为 `1`。 |
+| 可选反馈 | 将该型号没有的电气量或故障反馈设为 `null`。有六维力反馈时将 `force_enabled` 设为 `true`，将实际参考系写入 `force_frame`，并按 `Fx, Fy, Fz, Mx, My, Mz` 提取分量。输出的 `header.frame_id` 使用这个参考系名称。需要限位判断时按关节顺序填写 `limits_rad`，每轴一组弧度上下限。 |
+| `tools.<设备>.topics.<数据流>` | `ros2_topics` 后端的 `left_gripper` 提供 `position` 和 `health`，`right_hand` 提供 `status`。可覆盖话题名、消息类型及字段路径。换臂后如果原末端设备未接入，将对应设备的 `enabled` 设为 `false`。 |
 
-例如左臂用 `Float64MultiArray` 按 `elbow`、`base` 顺序发布角度（°）时，可在配置中写入以下左臂参数。右臂可使用同样的配置结构。
+例如左臂在 `/new_arm/feedback/angles_deg` 用 `Float64MultiArray` 按 `elbow`、`base` 顺序发布角度（°）。将配置副本中 `arms.left` 的对象替换为以下内容，并按现场设备填写 `arms.right` 和 `tools`。
 
 ```json
 {
-  "arms": {
-    "left": {
-      "namespace": "/new_arm",
-      "joint_names": ["base", "elbow"],
-      "force_enabled": false,
-      "topics": {
-        "joints": {
-          "topic": "feedback/angles_deg",
-          "type": "std_msgs/msg/Float64MultiArray",
-          "fields": {"values": "data"},
-          "order": [1, 0],
-          "scale": 0.017453292519943295
-        },
-        "joint_errors": null,
-        "arm_errors": null,
-        "electrical_voltage": null,
-        "electrical_current": null,
-        "electrical_temperature": null
-      }
-    }
+  "namespace": "/new_arm",
+  "joint_names": ["base", "elbow"],
+  "force_enabled": false,
+  "topics": {
+    "joints": {
+      "topic": "feedback/angles_deg",
+      "type": "std_msgs/msg/Float64MultiArray",
+      "fields": {"values": "data"},
+      "order": [1, 0],
+      "scale": 0.017453292519943295
+    },
+    "joint_errors": null,
+    "arm_errors": null,
+    "electrical_voltage": null,
+    "electrical_current": null,
+    "electrical_temperature": null
   }
 }
 ```
+
+### 加载并核对换臂配置
+
+1. 在「工程维护」选择「按 ROS 2 模式校验」，用「校验 JSON」检查 `config/robot_site.json`。校验通过后，以指定文件重启上位机。启动时会加载配置中的消息类型，并检查字段路径是否存在。
+
+   ```bash
+   ./launch-rx75 --mode ros2 --config config/robot_site.json
+   ```
+
+2. 在「工程维护」核对该侧的「输入来源」和「上位机话题」。有效的通道应持续更新数据年龄和接收率。缺少并设为 `null` 的通道显示「未配置」。
+3. 在另一个终端进入 `host_computer`，加载同一 ROS 环境和域，读取上位机输出。
+
+   ```bash
+   source ../qudong/ros-env.bash
+   timeout 8s ros2 topic echo /rx75_host/left/joint_states --no-daemon --once
+   ```
+
+   以上例为例，输入 `data: [180.0, 90.0]` 对应输出 `name: [base, elbow]` 和 `position` 约 `[1.5708, 3.1416]` rad。界面按相同顺序显示 `90°`、`180°`。
+
+输入持续有消息而标准话题取不到样本时，先检查启动终端的消息类型、字段、长度或数值校验提示，再核对 `joint_names` 或 `order`、`scale` 和两终端的 ROS 域。回到 RX75 现场配置时，用 `--config config/rx75_ros.json` 重启。 [现场测试与留证](<../文档撰写/双 RX75 上位机测试方案与操作说明.md>)
 
 ### 上位机标准话题
 
@@ -182,7 +220,7 @@ cd ~/projects/rx75-manager/host_computer
 | `/rx75_host/right/hand/angles_raw`、`/rx75_host/right/hand/positions_raw`、`/rx75_host/right/hand/axis_states`、`/rx75_host/right/hand/force_mn` | `std_msgs/msg/Int64MultiArray` | 灵巧手六通道角度原始值、位置原始值、状态码和力（mN） |
 | `/rx75_host/right/hand/error_code` | `std_msgs/msg/Int64` | 整手错误码 |
 
-末端标准话题对应 `ros2_topics` 后端。驱动输入使用 `/rx75_host` 之外的命名空间以防止消息回流。
+标准话题按已启用的数据流发布。末端标准话题对应 `ros2_topics` 后端，`hand/force_mn` 还需要启用右手 `force_enabled`。驱动输入使用 `/rx75_host` 之外的命名空间以防止消息回流。下游 ROS 节点可订阅这些固定话题，并按 `JointState.name` 识别当前机型的关节。
 
 现有驱动可以持续发布缓存。ROS 模式显示话题是否仍有数据，并将设备采样自检标为待验证。整臂故障码同数量换码仍需验证厂家缓存行为。上位机的绘制计时使用本机单调时钟，统计接收至绘制耗时。设备采样至显示的合同指标需要真实设备采样时间或经确认的测量方案。
 
@@ -191,6 +229,8 @@ cd ~/projects/rx75-manager/host_computer
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+修改话题映射时可单独运行 `python3 -m unittest discover -s tests -p test_ros_adapter.py -v`。该组测试覆盖自定义话题、字段、单位换算、轴序、错误消息和末端反馈。[代码入口与模块索引](<../文档撰写/双 RX75 上位机代码目录说明.md>)
 
 ## 夹爪与灵巧手
 

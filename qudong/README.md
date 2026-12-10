@@ -22,16 +22,33 @@ MAKEFLAGS=-j2 colcon --log-base log/site build --base-paths src \
   --cmake-args -DBUILD_TESTING=OFF -DPython3_EXECUTABLE=/usr/bin/python3
 ```
 
-在驱动终端执行 `bash run-arms.sh`。它调用 `src/rm_driver/launch/rm_driver.launch.py`，从已安装的 YAML 加载参数，启动两台机械臂、左夹爪节点和右灵巧手控制服务。`dm_gripper_config.yaml` 中的 `auto_init` 决定左夹爪是否在启动时尝试初始化。修改现场 YAML 后重新执行上面的构建命令，安装更新后的配置。
+在 Bash 中执行 `source ~/projects/rx75-manager/qudong/run-arms.sh`，即可加载 ROS 2 环境并在后台启动驱动。驱动运行期间可在同一个终端直接执行 `ros2 topic list` 等命令。停止驱动时，执行 `fg` 将它切到前台，再按 `Ctrl+C`。也可用 `bash run-arms.sh` 在前台启动驱动。
+
+启动脚本调用 `src/rm_driver/launch/rm_driver.launch.py`，从已安装的 YAML 加载参数，启动两台机械臂、左夹爪节点和右灵巧手控制服务。`dm_gripper_config.yaml` 中的 `auto_init` 决定左夹爪是否在启动时尝试初始化。修改现场 YAML 后重新执行上面的构建命令，安装更新后的配置。
 
 在另一个终端运行 `~/projects/rx75-manager/host_computer/launch-rx75 --mode ros2`。驱动和上位机通过 `ros-env.bash` 加载相同的消息包、ROS 域和 Fast DDS 配置。该脚本优先加载 `install/site`，常规 `build.sh` 的产物可从 `install` 加载。
+
+### 核对驱动反馈与上位机输出
+
+在已加载环境、且驱动与上位机都在运行的终端检查以下话题，每条命令取一条反馈。
+
+```bash
+timeout 8s ros2 topic echo /left/joint_states --no-daemon --once
+timeout 8s ros2 topic echo /rx75_host/left/joint_states --no-daemon --once
+timeout 8s ros2 topic echo /left/dm_gripper/position --no-daemon --once
+timeout 8s ros2 topic echo /rx75_host/left/gripper/opening_percent --no-daemon --once
+```
+
+`/left`、`/right` 下的驱动话题供现场接口检查。`/rx75_host/left`、`/rx75_host/right` 下的话题由运行中的上位机发布，可供下游程序读取。设备 IP、UDP 端口和夹爪初始化仍通过本工作区的 YAML 配置。接入其他机械臂时，在上位机 JSON 按侧指定输入类型、字段、关节顺序和换算系数。 [上位机输入配置](../host_computer/README.md#输入映射配置) · [上位机标准话题](../host_computer/README.md#上位机标准话题)
 
 ## 一、目录
 
 ```text
-rm_panel_control_ws/
+qudong/
 ├── build.sh
 ├── run.sh
+├── run-arms.sh
+├── ros-env.bash
 ├── src/
 │   ├── rm_driver/
 │   ├── rm_panel_control/
@@ -52,20 +69,20 @@ rm_panel_control_ws/
 环境要求：Ubuntu 22.04、ROS 2 Humble、`colcon`、`yaml-cpp`。
 
 ```bash
-cd /home/miracle04/Desktop/rm_panel_control_ws
-./build.sh
+cd ~/projects/rx75-manager/qudong
+bash build.sh
 ```
 
 手动编译：
 
 ```bash
 source /opt/ros/humble/setup.bash
-cd /home/miracle04/Desktop/rm_panel_control_ws
+cd ~/projects/rx75-manager/qudong
 colcon build --cmake-args \
   -DBUILD_TESTING=ON \
   -DPython3_EXECUTABLE=/usr/bin/python3 \
   -DPYTHON_EXECUTABLE=/usr/bin/python3
-source install/setup.bash
+source ros-env.bash
 ```
 
 ## 三、启动顺序
@@ -75,9 +92,8 @@ source install/setup.bash
 面板 launch 不启动 `rm_driver`。必须先在另一个终端启动真实驱动和左侧 DM 夹爪服务。例如：
 
 ```bash
-source /opt/ros/humble/setup.bash
-source /home/miracle04/Desktop/rm_panel_control_ws/install/setup.bash
-ros2 launch rm_driver rm_driver.launch.py
+cd ~/projects/rx75-manager/qudong
+bash run-arms.sh
 ```
 
 如果现场已经由其他终端启动了正确的驱动，不要重复启动。面板控制至少需要以下接口：
@@ -96,16 +112,15 @@ ros2 launch rm_driver rm_driver.launch.py
 ### 2. 只启动面板控制节点
 
 ```bash
-source /opt/ros/humble/setup.bash
-source /home/miracle04/Desktop/rm_panel_control_ws/install/setup.bash
+cd ~/projects/rx75-manager/qudong
+source ros-env.bash
 ros2 launch rm_panel_control panel_control.launch.py
 ```
 
-也可以使用：
+使用 `build.sh` 在默认 `install/` 构建时，也可在已设置相同 `ROS_DOMAIN_ID` 和 DDS 环境的终端执行：
 
 ```bash
-cd /home/miracle04/Desktop/rm_panel_control_ws
-./run.sh
+bash run.sh
 ```
 
 该 launch 只启动 `/panel_control` 节点，不会启动 `rm_driver_node` 或 `dm_gripper_control_service`。
@@ -295,11 +310,10 @@ ros2 run rm_panel_control panel_control_cli emerge_park 90 preop
 src/rm_panel_control/config/control_workflows.yaml
 ```
 
-文件中的姿态、控件类型、预操作位、档位、夹爪目标和速度都带有中文注释。修改后重新编译并重启面板节点：
+文件中的姿态、控件类型、预操作位、档位、夹爪目标和速度都带有中文注释。修改后重新执行对应安装目录的构建命令，再在新 Bash 终端重启面板节点。
 
 ```bash
-./build.sh
-source install/setup.bash
+source ros-env.bash
 ros2 launch rm_panel_control panel_control.launch.py
 ```
 
@@ -331,6 +345,8 @@ rm_panel_control/msg/ControlCommand
 - 是否通过 `trajectory_connect` 连接下一条轨迹。
 
 ## 九、测试
+
+以下命令使用 `bash build.sh` 生成的默认 `build/` 和 `install/`，其中已开启测试。
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -381,8 +397,8 @@ ros2 topic info /left/rm_driver/movej_result
 复制完整工作空间，或传输不含 `build/`、`install/`、`log/` 的便携压缩包。新电脑安装 ROS 2 Humble 后运行：
 
 ```bash
-./build.sh
-source install/setup.bash
+bash build.sh
+source ros-env.bash
 ```
 
 运行前必须根据现场网络修改驱动 YAML 中的 IP、UDP 端口和夹爪设备参数。

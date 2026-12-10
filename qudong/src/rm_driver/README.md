@@ -13,14 +13,14 @@ PA2 双臂 RX75 驱动、右手 `control_hand` 服务和左侧 DM AG95 夹爪 `c
 
 ## 网络与关节配置
 
-编辑本包 `config/rm_rx75_left_config.yaml` 和 `config/rm_rx75_right_config.yaml`。默认网络采用新版 RX75 参考配置：
+编辑本包的左右臂 YAML，并根据实际设备地址和本机网卡填写网络参数。从包启动时读取安装目录中的 YAML，修改后重新构建以安装更新后的配置。 [左臂 YAML](config/rm_rx75_left_config.yaml) · [右臂 YAML](config/rm_rx75_right_config.yaml)
 
 | 参数 | 左臂 | 右臂 |
 | --- | --- | --- |
 | `arm_type` | `RXL75` | `RXR75` |
-| `arm_ip` | `192.168.1.18` | `192.168.1.19` |
+| `arm_ip` | 左臂控制器地址 | 右臂控制器地址 |
 | `tcp_port` | `8080` | `8080` |
-| `udp_ip`（本机接收地址） | `192.168.1.10` | `192.168.1.10` |
+| `udp_ip`（本机接收地址） | 控制器可达的本机地址 | 控制器可达的本机地址 |
 | `udp_port` | `8091` | `8092` |
 | `udp_cycle` | `5` ms | `5` ms |
 
@@ -30,17 +30,15 @@ IP 必须与实际设备及本机网卡一致。hand 的 IP / TCP 端口由启�
 
 ## 构建与启动
 
-从新终端执行，仅加载 ROS 2 系统环境：
+在新终端从 `qudong` 工作区构建并启动驱动。使用 `install/site` 的现场构建方式见工作区说明。 [工作区构建说明](../../README.md#与-rx75-上位机联调)
 
 ```bash
-source /opt/ros/humble/setup.bash
-cd /path/to/rm_panel_control_ws
-colcon build --packages-up-to rm_driver --cmake-args -DBUILD_TESTING=OFF
-source install/local_setup.bash
-ros2 launch rm_driver rm_driver.launch.py
+cd ~/projects/rx75-manager/qudong
+bash build.sh
+bash run-arms.sh
 ```
 
-也可使用 `ros2 launch rm_driver rm_rx75_driver.launch.py`，两者启动相同节点。
+加载 `ros-env.bash` 后，也可使用 `ros2 launch rm_driver rm_rx75_driver.launch.py` 启动相同节点。
 
 启动后提供：
 
@@ -51,15 +49,17 @@ ros2 launch rm_driver rm_driver.launch.py
 - `/left/control_dm_gripper`：左夹爪服务，同样使用 `rm_driver/srv/HandControl`。
 - `/left/dm_gripper/...`：左夹爪的数值设置服务和状态话题。
 
+上位机默认读取两侧关节、电气、故障和已启用的六维力反馈。它还从 `/left/dm_gripper/position`、`/left/dm_gripper/state` 和 `/right/rm_driver/udp_hand_status` 读取末端状态。右手反馈需要右臂 YAML 中的 `udp_hand: true` 及控制器有效上报。换臂时可从这些原始话题取样，确认消息类型、字段和单位，再编辑上位机的输入映射。 [现场配置](../../../host_computer/config/rx75_ros.json) · [适配及核对方法](../../../host_computer/README.md#输入映射配置)
+
 包名与服务类型统一为 `rm_driver` 和 `rm_driver/srv/HandControl`。`task_executor`、`rm_618` 与仿真桥接均使用此接口；左右任务节点的灵巧手客户端统一连接 `/right/control_hand`。
 
-本工作空间的 `rm_driver` 是 PA2 RX75 驱动。机器上存在其他同名驱动时，在干净终端中按依赖顺序加载各工作空间的 `local_setup`，最后加载本工作空间，并用 `ros2 pkg prefix rm_driver` 确认结果为本工作空间的 `install/rm_driver`。注意桥接工作空间的 `setup` 可能会自动加载本工作空间后再覆盖同名包；反复 source 已加载的工作空间不保证调整优先级。
+本工作空间的 `rm_driver` 是 PA2 RX75 驱动。机器上存在其他同名驱动时，在干净终端中按依赖顺序加载各工作空间的 `local_setup`，最后加载本工作空间。用 `ros2 pkg prefix rm_driver` 确认包来自 `qudong/install/rm_driver` 或现场使用的 `qudong/install/site/rm_driver`。桥接工作空间的 `setup` 可能影响同名包的查找顺序。
 
 当前仿真环境可在干净 zsh 终端中按以下顺序加载：
 
 ```zsh
 source /opt/ros/humble/setup.zsh
-source /path/to/rm_panel_control_ws/install/local_setup.zsh
+source ~/projects/rx75-manager/qudong/install/local_setup.zsh
 ros2 pkg prefix rm_driver
 ```
 
@@ -162,7 +162,7 @@ ros2 topic echo /left/dm_gripper/state
 
 ```zsh
 ros2 run rm_driver dm_gripper_control_service --ros-args \
-  --params-file /path/to/rm_panel_control_ws/src/rm_driver/config/dm_gripper_config.yaml \
+  --params-file ~/projects/rx75-manager/qudong/src/rm_driver/config/dm_gripper_config.yaml \
   -p arm_ip:=21.125.253.128 -p tcp_port:=8080
 ```
 
