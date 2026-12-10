@@ -1,0 +1,43 @@
+{
+  "simulator": {
+    "sample_hz": 50,
+    "display_hz": 30,
+    "timeout_ms": 300,
+    "limit_margin_rad": 0.12,
+    "arms": {
+      "left": {
+        "namespace": "/left_arm",
+        "joint_names": ["left_joint1", "left_joint2", "left_joint3", "left_joint4", "left_joint5", "left_joint6", "left_joint7"],
+        "force_enabled": true,
+        "force_frame": "left_force_sensor",
+        "limits_rad": [[-1, 1], [-1, 1], [-1, 1], [-1, 1], [-1, 1], [-1, 1], [-1, 1]]
+      },
+      "right": {
+        "namespace": "/right_arm",
+        "joint_names": ["right_joint1", "right_joint2", "right_joint3", "right_joint4", "right_joint5", "right_joint6", "right_joint7"],
+        "force_enabled": true,
+        "force_frame": "right_force_sensor"
+      }
+    }
+  },
+  "ros2": {
+    "sample_hz": 50,
+    "display_hz": 30,
+    "timeout_ms": 500,
+    "limit_margin_rad": 0.12,
+    "arms": {
+      "left": {
+        "namespace": "/left_arm",
+        "joint_names": ["left_joint1", "left_joint2", "left_joint3", "left_joint4", "left_joint5", "left_joint6", "left_joint7"],
+        "force_enabled": false,
+        "force_frame": ""
+      },
+      "right": {
+        "namespace": "/right_arm",
+        "joint_names": ["right_joint1", "right_joint2", "right_joint3", "right_joint4", "right_joint5", "right_joint6", "right_joint7"],
+        "force_enabled": false,
+        "force_frame": ""
+      }
+    }
+  }
+}

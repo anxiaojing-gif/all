@@ -1,0 +1,5 @@
+{
+  "sample_hz": 50,
+  "display_hz": 30,
+  "timeout_ms": 300
+}

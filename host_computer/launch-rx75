@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# 使用项目虚拟环境启动上位机，并按需加载 ROS 2 环境。
+
+launcher_path=$(readlink -f -- "${BASH_SOURCE[0]}") || exit 1
+project_dir=${launcher_path%/*}
+python_path="$project_dir/.venv/bin/python"
+
+if [[ ! -x "$python_path" ]]; then
+    printf 'RX75 上位机缺少 Python 环境。请按 %s/README.md 创建 .venv。\n' "$project_dir" >&2
+    exit 1
+fi
+
+# Honor the same mode argument as the Python program.
+arguments=("$@")
+mode=simulator
+explicit_config=false
+for ((index = 0; index < ${#arguments[@]}; index++)); do
+    case "${arguments[index]}" in
+        --mode=*) mode=${arguments[index]#--mode=} ;;
+        --mode) mode=${arguments[index + 1]-} ;;
+        --config|--config=*) explicit_config=true ;;
+        --) break ;;
+    esac
+done
+
+cd -- "$project_dir" || exit 1
+if [[ "$mode" == ros2 ]]; then
+    ros_env=${RX75_ROS_ENV:-"$project_dir/../qudong/ros-env.bash"}
+    if [[ ! -r "$ros_env" ]]; then
+        printf '找不到驱动环境 %s。请通过 RX75_ROS_ENV 指定 qudong/ros-env.bash。\n' "$ros_env" >&2
+        exit 1
+    fi
+    source "$ros_env" || exit 1
+    if [[ "$explicit_config" == false ]]; then
+        set -- --config "$project_dir/config/rx75_ros.json" "$@"
+    fi
+fi
+
+exec "$python_path" -m rx75_host "$@"

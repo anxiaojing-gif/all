@@ -1,0 +1,10 @@
+string control_name
+string current_state
+string target_state
+bool execute
+string confirm
+---
+bool success
+string message
+ControlCommand plan
+int32 final_gripper_position

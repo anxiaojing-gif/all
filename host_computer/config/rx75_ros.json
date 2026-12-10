@@ -1,0 +1,27 @@
+{
+  "arms": {
+    "left": {
+      "namespace": "/left",
+      "joint_names": ["joint1", "joint2", "joint3", "joint4", "joint5", "joint6", "joint7"],
+      "force_enabled": true,
+      "force_frame": "left_force_sensor"
+    },
+    "right": {
+      "namespace": "/right",
+      "joint_names": ["joint1", "joint2", "joint3", "joint4", "joint5", "joint6", "joint7"],
+      "force_enabled": true,
+      "force_frame": "right_force_sensor"
+    }
+  },
+  "tools": {
+    "left_gripper": {
+      "enabled": true,
+      "backend": "ros2_topics"
+    },
+    "right_hand": {
+      "enabled": true,
+      "backend": "ros2_topics",
+      "force_enabled": true
+    }
+  }
+}

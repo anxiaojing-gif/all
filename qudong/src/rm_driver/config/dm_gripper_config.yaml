@@ -1,0 +1,8 @@
+/left/dm_gripper_control_service:
+  ros__parameters:
+    # arm_ip/tcp_port are taken from rm_rx75_left_config.yaml by the launch file.
+    device_id: 1
+    auto_init: true
+    # Position register range: 0..1000. Adjust endpoints for the actual gripper.
+    open_position: 800
+    close_position: 200

@@ -1,0 +1,5 @@
+# srv/HandControl.srv
+string action   # 客户端发送 "open" 或 "close"
+---
+bool success    # 返回是否成功
+string message  # 返回调试信息

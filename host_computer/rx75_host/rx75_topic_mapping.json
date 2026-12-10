@@ -1,0 +1,95 @@
+{
+  "arms": {
+    "joints": {
+      "topic": "joint_states",
+      "type": "sensor_msgs/msg/JointState",
+      "fields": {
+        "values": "position",
+        "names": "name",
+        "stamp": "header.stamp"
+      }
+    },
+    "wrench": {
+      "topic": "rm_driver/udp_six_force",
+      "type": "rm_ros_interfaces/msg/Sixforce",
+      "fields": {
+        "values": [
+          "force_fx",
+          "force_fy",
+          "force_fz",
+          "force_mx",
+          "force_my",
+          "force_mz"
+        ]
+      }
+    },
+    "joint_errors": {
+      "topic": "rm_driver/udp_joint_error_code",
+      "type": "rm_ros_interfaces/msg/Jointerrorcode",
+      "fields": {
+        "values": "joint_error",
+        "count": "dof"
+      }
+    },
+    "arm_errors": {
+      "topic": "rm_driver/udp_rm_err",
+      "type": "rm_ros_interfaces/msg/Rmerr",
+      "fields": {
+        "values": "err",
+        "count": "err_len"
+      }
+    },
+    "electrical_voltage": {
+      "topic": "rm_driver/udp_joint_voltage",
+      "type": "rm_ros_interfaces/msg/Jointvoltage",
+      "fields": {
+        "values": "joint_voltage"
+      }
+    },
+    "electrical_current": {
+      "topic": "rm_driver/udp_joint_current",
+      "type": "rm_ros_interfaces/msg/Jointcurrent",
+      "fields": {
+        "values": "joint_current"
+      }
+    },
+    "electrical_temperature": {
+      "topic": "rm_driver/udp_joint_temperature",
+      "type": "rm_ros_interfaces/msg/Jointtemperature",
+      "fields": {
+        "values": "joint_temperature"
+      }
+    }
+  },
+  "tools": {
+    "left_gripper": {
+      "position": {
+        "topic": "dm_gripper/position",
+        "type": "std_msgs/msg/Int32",
+        "fields": {
+          "position": "data"
+        }
+      },
+      "health": {
+        "topic": "dm_gripper/state",
+        "type": "std_msgs/msg/Int32",
+        "fields": {
+          "state": "data"
+        }
+      }
+    },
+    "right_hand": {
+      "status": {
+        "topic": "rm_driver/udp_hand_status",
+        "type": "rm_ros_interfaces/msg/Handstatus",
+        "fields": {
+          "angles": "hand_angle",
+          "positions": "hand_pos",
+          "states": "hand_state",
+          "forces": "hand_force",
+          "error": "hand_err"
+        }
+      }
+    }
+  }
+}

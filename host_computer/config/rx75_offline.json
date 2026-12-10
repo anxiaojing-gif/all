@@ -1,0 +1,11 @@
+{
+  "ros2_offline": true,
+  "arms": {
+    "left": {
+      "force_enabled": true,
+      "force_frame": "sim_left_force_sensor",
+      "limits_rad": [[-1, 1], [-1, 1], [-1, 1], [-1, 1], [-1, 1], [-1, 1], [-1, 1]]
+    },
+    "right": {"force_enabled": true, "force_frame": "sim_right_force_sensor"}
+  }
+}

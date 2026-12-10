@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="rx75-register-query" name="末端只读寄存器查询时序">
+    <mxGraphModel dx="1500" dy="1110" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1110" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="poll-column" value="" style="group;" vertex="1" parent="1" connectable="0">
+          <mxGeometry x="20" y="23" width="260" height="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="poll-lifeline" value="" style="shape=line;direction=south;dashed=1;dashPattern=11 10;strokeColor=#b4c0cc;strokeWidth=3;html=1;" vertex="1" parent="poll-column">
+          <mxGeometry x="129" y="104" width="2" height="956" as="geometry" />
+        </mxCell>
+        <mxCell id="poll-header" value="末端轮询线程" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#e4edf6;strokeColor=#2f597e;strokeWidth=3;fontColor=#182533;fontFamily=Noto Sans CJK SC,Microsoft YaHei,Arial;fontSize=32;fontStyle=1;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="poll-column">
+          <mxGeometry x="0" y="0" width="260" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="adapter-column" value="" style="group;" vertex="1" parent="1" connectable="0">
+          <mxGeometry x="320" y="23" width="260" height="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="adapter-lifeline" value="" style="shape=line;direction=south;dashed=1;dashPattern=11 10;strokeColor=#b4c0cc;strokeWidth=3;html=1;" vertex="1" parent="adapter-column">
+          <mxGeometry x="129" y="104" width="2" height="956" as="geometry" />
+        </mxCell>
+        <mxCell id="adapter-header" value="ArmRs485&lt;br&gt;适配器" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#e4edf6;strokeColor=#2f597e;strokeWidth=3;fontColor=#182533;fontFamily=Noto Sans CJK SC,Microsoft YaHei,Arial;fontSize=32;fontStyle=1;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="adapter-column">
+          <mxGeometry x="0" y="0" width="260" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="driver-column" value="" style="group;" vertex="1" parent="1" connectable="0">
+          <mxGeometry x="620" y="23" width="260" height="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="driver-lifeline" value="" style="shape=line;direction=south;dashed=1;dashPattern=11 10;strokeColor=#b4c0cc;strokeWidth=3;html=1;" vertex="1" parent="driver-column">
+          <mxGeometry x="129" y="104" width="2" height="956" as="geometry" />
+        </mxCell>
+        <mxCell id="driver-header" value="同侧 RX75 驱动" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#e4edf6;strokeColor=#2f597e;strokeWidth=3;fontColor=#182533;fontFamily=Noto Sans CJK SC,Microsoft YaHei,Arial;fontSize=32;fontStyle=1;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="driver-column">
+          <mxGeometry x="0" y="0" width="260" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="device-column" value="" style="group;" vertex="1" parent="1" connectable="0">
+          <mxGeometry x="920" y="23" width="260" height="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="device-lifeline" value="" style="shape=line;direction=south;dashed=1;dashPattern=11 10;strokeColor=#b4c0cc;strokeWidth=3;html=1;" vertex="1" parent="device-column">
+          <mxGeometry x="129" y="104" width="2" height="956" as="geometry" />
+        </mxCell>
+        <mxCell id="device-header" value="RS485 末端" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#e4edf6;strokeColor=#2f597e;strokeWidth=3;fontColor=#182533;fontFamily=Noto Sans CJK SC,Microsoft YaHei,Arial;fontSize=32;fontStyle=1;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="device-column">
+          <mxGeometry x="0" y="0" width="260" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="monitor-column" value="" style="group;" vertex="1" parent="1" connectable="0">
+          <mxGeometry x="1220" y="23" width="260" height="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="monitor-lifeline" value="" style="shape=line;direction=south;dashed=1;dashPattern=11 10;strokeColor=#b4c0cc;strokeWidth=3;html=1;" vertex="1" parent="monitor-column">
+          <mxGeometry x="129" y="104" width="2" height="956" as="geometry" />
+        </mxCell>
+        <mxCell id="monitor-header" value="上位机监控服务" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#e4edf6;strokeColor=#2f597e;strokeWidth=3;fontColor=#182533;fontFamily=Noto Sans CJK SC,Microsoft YaHei,Arial;fontSize=32;fontStyle=1;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="monitor-column">
+          <mxGeometry x="0" y="0" width="260" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="message-1" value="" style="noEdgeStyle=1;rounded=0;html=1;exitX=0.5;exitY=0.075314;exitPerimeter=0;entryX=0.5;entryY=0.075314;entryPerimeter=0;strokeColor=#445e78;strokeWidth=4;endArrow=block;endFill=1;endSize=15;dashed=0;dashPattern=12 9;" edge="1" parent="1" source="poll-lifeline" target="adapter-lifeline">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="message-1-label" value="读取指定寄存器" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#2f4357;fontFamily=Noto Sans CJK SC,Microsoft YaHei,Arial;fontSize=31;" vertex="1" connectable="0" parent="message-1">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-2" value="" style="noEdgeStyle=1;rounded=0;html=1;exitX=0.5;exitY=0.182008;exitPerimeter=0;entryX=0.5;entryY=0.182008;entryPerimeter=0;strokeColor=#445e78;strokeWidth=4;endArrow=block;endFill=1;endSize=15;dashed=0;dashPattern=12 9;" edge="1" parent="1" source="adapter-lifeline" target="driver-lifeline">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="message-2-label" value="ROS 2 只读服务请求" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#2f4357;fontFamily=Noto Sans CJK SC,Microsoft YaHei,Arial;fontSize=31;" vertex="1" connectable="0" parent="message-2">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-3" value="" style="noEdgeStyle=1;rounded=0;html=1;exitX=0.5;exitY=0.288703;exitPerimeter=0;entryX=0.5;entryY=0.330544;entryPerimeter=0;strokeColor=#445e78;strokeWidth=4;endArrow=block;endFill=1;endSize=15;dashed=0;dashPattern=12 9;" edge="1" parent="1" source="driver-lifeline" target="driver-lifeline">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="855" y="403" />
+              <mxPoint x="855" y="443" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-3-label" value="校验请求及端口配置" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#2f4357;fontFamily=Noto Sans CJK SC,Microsoft YaHei,Arial;fontSize=31;" vertex="1" connectable="0" parent="message-3">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="71" y="-47" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-4" value="" style="noEdgeStyle=1;rounded=0;html=1;exitX=0.5;exitY=0.395397;exitPerimeter=0;entryX=0.5;entryY=0.395397;entryPerimeter=0;strokeColor=#445e78;strokeWidth=4;endArrow=block;endFill=1;endSize=15;dashed=0;dashPattern=12 9;" edge="1" parent="1" source="driver-lifeline" target="device-lifeline">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="message-4-label" value="通过控制器读取寄存器" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#2f4357;fontFamily=Noto Sans CJK SC,Microsoft YaHei,Arial;fontSize=31;" vertex="1" connectable="0" parent="message-4">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-5" value="" style="noEdgeStyle=1;rounded=0;html=1;exitX=0.5;exitY=0.502092;exitPerimeter=0;entryX=0.5;entryY=0.502092;entryPerimeter=0;strokeColor=#445e78;strokeWidth=4;endArrow=block;endFill=1;endSize=15;dashed=1;dashPattern=12 9;" edge="1" parent="1" source="device-lifeline" target="driver-lifeline">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="message-5-label" value="返回寄存器值" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#2f4357;fontFamily=Noto Sans CJK SC,Microsoft YaHei,Arial;fontSize=31;" vertex="1" connectable="0" parent="message-5">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-6" value="" style="noEdgeStyle=1;rounded=0;html=1;exitX=0.5;exitY=0.608787;exitPerimeter=0;entryX=0.5;entryY=0.608787;entryPerimeter=0;strokeColor=#445e78;strokeWidth=4;endArrow=block;endFill=1;endSize=15;dashed=1;dashPattern=12 9;" edge="1" parent="1" source="driver-lifeline" target="adapter-lifeline">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="message-6-label" value="返回状态、SDK 码、原始字" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#2f4357;fontFamily=Noto Sans CJK SC,Microsoft YaHei,Arial;fontSize=31;" vertex="1" connectable="0" parent="message-6">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-7" value="" style="noEdgeStyle=1;rounded=0;html=1;exitX=0.5;exitY=0.715481;exitPerimeter=0;entryX=0.5;entryY=0.715481;entryPerimeter=0;strokeColor=#445e78;strokeWidth=4;endArrow=block;endFill=1;endSize=15;dashed=1;dashPattern=12 9;" edge="1" parent="1" source="adapter-lifeline" target="poll-lifeline">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="message-7-label" value="返回寄存器字" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#2f4357;fontFamily=Noto Sans CJK SC,Microsoft YaHei,Arial;fontSize=31;" vertex="1" connectable="0" parent="message-7">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-8" value="" style="noEdgeStyle=1;rounded=0;html=1;exitX=0.5;exitY=0.822176;exitPerimeter=0;entryX=0.5;entryY=0.864017;entryPerimeter=0;strokeColor=#445e78;strokeWidth=4;endArrow=block;endFill=1;endSize=15;dashed=0;dashPattern=12 9;" edge="1" parent="1" source="poll-lifeline" target="poll-lifeline">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="255" y="913" />
+              <mxPoint x="255" y="953" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-8-label" value="按设备协议解码反馈" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#2f4357;fontFamily=Noto Sans CJK SC,Microsoft YaHei,Arial;fontSize=31;" vertex="1" connectable="0" parent="message-8">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="71" y="-47" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message-9" value="" style="noEdgeStyle=1;rounded=0;html=1;exitX=0.5;exitY=0.928870;exitPerimeter=0;entryX=0.5;entryY=0.928870;entryPerimeter=0;strokeColor=#445e78;strokeWidth=4;endArrow=block;endFill=1;endSize=15;dashed=0;dashPattern=12 9;" edge="1" parent="1" source="poll-lifeline" target="monitor-lifeline">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="message-9-label" value="提交分组反馈或读取错误" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#2f4357;fontFamily=Noto Sans CJK SC,Microsoft YaHei,Arial;fontSize=31;" vertex="1" connectable="0" parent="message-9">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
